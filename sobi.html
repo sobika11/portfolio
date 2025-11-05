@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobika P — Portfolio</title>
+  <meta name="description" content="Sobika P — Pharmaceutical Technology undergrad focused on AI-driven biomedical research, computational biology, and drug discovery." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta property="og:title" content="Sobika P — Portfolio" />
+  <meta property="og:description" content="AI + Bioinformatics + Drug Discovery | Personal Portfolio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><rect width='100%' height='100%' fill='%230ea5e9'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='64' fill='white' font-family='Arial'>Sobika P</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%230ea5e9%22/><text x=%2250%22 y=%2260%22 font-size=%2270%22 text-anchor=%22middle%22 fill=%22white%22>S</text></svg>">
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#0f172a; --text:#e2e8f0; --muted:#94a3b8; --brand:#0ea5e9; --brand-2:#22d3ee; --ring:rgba(34,211,238,.3);
+      --light-bg:#f8fafc; --light-panel:#ffffff; --light-text:#0f172a; --light-muted:#475569;
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text);background:radial-gradient(1200px 600px at 10% -10%,rgba(34,211,238,.12),transparent 60%),radial-gradient(1000px 500px at 90% -20%,rgba(14,165,233,.15),transparent 60%),var(--bg)}
+    body.light{color:var(--light-text);background:var(--light-bg)}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);background:linear-gradient(180deg,rgba(2,6,23,.8),rgba(2,6,23,.3),transparent);z-index:40;border-bottom:1px solid rgba(148,163,184,.12)}
+    body.light header{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6),transparent);border-bottom:1px solid rgba(15,23,42,.06)}
+    nav{display:flex;align-items:center;gap:12px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 180deg, var(--brand), var(--brand-2));display:grid;place-items:center;color:white;font-weight:700}
+    .nav-links{display:flex;gap:10px;flex-wrap:wrap}
+    .nav-links a{padding:8px 12px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid rgba(148,163,184,.18)}
+    .nav-links a:hover{border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+    .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0));color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .btn.primary{border-color:transparent;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#051827;font-weight:700}
+    .btn:hover{transform:translateY(-1px)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:24px 0 10px}
+    @media(max-width:900px){.hero{grid-template-columns:1fr}}
+    .hero-card{background:linear-gradient(180deg,rgba(148,163,184,.12),transparent 60%);border:1px solid rgba(148,163,184,.15);border-radius:18px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+    body.light .hero-card{background:linear-gradient(180deg,rgba(2,6,23,.04),transparent 60%);border-color:rgba(15,23,42,.08)}
+    h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:0 0 10px}
+    h2{font-size:clamp(22px,2.5vw,28px);margin:24px 0 12px}
+    h3{font-size:18px;margin:12px 0 8px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.08)}
+    body.light .chip{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.08)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .col-6{grid-column:span 6}
+    .col-4{grid-column:span 4}
+    .col-12{grid-column:span 12}
+    @media(max-width:900px){.col-6,.col-4{grid-column:span 12}}
+    .card{border-radius:16px;border:1px solid rgba(148,163,184,.18);background:linear-gradient(180deg,rgba(148,163,184,.12),transparent 60%);padding:18px}
+    body.light .card{background:linear-gradient(180deg,rgba(2,6,23,.04),transparent 60%);border-color:rgba(15,23,42,.08)}
+    .timeline{position:relative;margin:6px 0 0 10px}
+    .timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(var(--brand),transparent)}
+    .tl-item{position:relative;padding-left:34px;margin:16px 0}
+    .tl-item::before{content:"";position:absolute;left:6px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,"Liberation Mono","Courier New", monospace;font-size:.92em;background:rgba(148,163,184,.12);padding:2px 6px;border-radius:6px;border:1px solid rgba(148,163,184,.2)}
+    .footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px dashed rgba(148,163,184,.2);margin-top:30px}
+    .tag-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .tag-filter button{border:1px solid rgba(148,163,184,.24);background:transparent;padding:6px 10px;border-radius:999px;color:inherit;cursor:pointer}
+    .tag-filter button.active{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#051827;border-color:transparent}
+    .hidden{display:none !important}
+    .notice{padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:rgba(34,211,238,.08)}
+    a{color:inherit}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* form inputs */
+    .inp{width:100%;margin-top:6px;margin-bottom:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,.28);background:rgba(2,6,23,.12);color:inherit}
+    body.light .inp{background:#fff;border-color:rgba(15,23,42,.12)}
+    .inp:focus{outline:none;box-shadow:0 0 0 4px var(--ring);border-color:var(--brand)}
+  </style>
+</head>
+<body>
+  <header aria-label="Primary Navigation">
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">S</div>
+          <div>
+            <strong style="font-size:18px">Sobika P</strong><br/>
+            <span class="muted" style="font-size:13px">AI × Bioinformatics × Drug Discovery</span>
+          </div>
+        </div>
+        <div class="nav-links" role="navigation">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#awards">Awards</a>
+          <a href="#certs">Certifications</a>
+          <a href="#interests">Interests</a>
+          <a href="#contact">Contact</a>
+          <button id="themeToggle" class="btn" aria-pressed="false" title="Toggle theme"><span id="themeIcon">🌙</span><span class="sr-only">Toggle dark mode</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div class="hero-card">
+        <h1>Hi, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Sobika</span>.</h1>
+        <p class="muted">Motivated and research-oriented undergraduate student in <strong>Pharmaceutical Technology</strong> with a strong interest in <strong>AI-driven biomedical research</strong>, <strong>computational biology</strong>, and <strong>drug discovery</strong>. Passionate about integrating machine learning and bioinformatics to uncover molecular mechanisms behind complex diseases and advance personalized medicine.</p>
+        <div class="chips" aria-label="Contact">
+          <span class="chip">📧 <a href="mailto:psobika15@gmail.com">psobika15@gmail.com</a></span>
+          <span class="chip">📞 <a href="tel:+919345608095">9345608095</a></span>
+          <span class="chip">🌍 India</span>
+          <span class="chip">🔗 <a href="https://www.linkedin.com/in/sobika-periyasamy-7a57122a4" target="_blank" rel="noopener">LinkedIn</a></span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <button class="btn" id="printBtn">Save as PDF</button>
+        </div>
+        <p style="margin-top:10px" class="notice">Open to Winter Internship opportunities (Jan–Mar 2026).</p>
+      </div>
+      <div class="hero-card">
+        <h3>Quick Facts</h3>
+        <div class="grid">
+          <div class="col-6">
+            <div class="card"><strong>Program</strong><br><span class="muted">B.Tech Pharmaceutical Technology</span></div>
+          </div>
+          <div class="col-6">
+            <div class="card"><strong>CGPA</strong><br><span class="muted">8.55</span></div>
+          </div>
+          <div class="col-6">
+            <div class="card"><strong>Focus</strong><br><span class="muted">AI in Health, Bioinformatics</span></div>
+          </div>
+          <div class="col-6">
+            <div class="card"><strong>Tools</strong><br><span class="muted">Python, R, Cytoscape, STRING</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="timeline" aria-label="Education Timeline">
+        <div class="tl-item">
+          <h3>B.Tech in Pharmaceutical Technology — <span class="muted">Paavai Engineering College, Namakkal, Tamil Nadu</span></h3>
+          <div class="muted">2023 – 2027 · CGPA: 8.55</div>
+          <div class="chips" style="margin-top:6px">
+            <span class="chip">Biostatistics</span>
+            <span class="chip">Computational Biology</span>
+            <span class="chip">Bioinformatics</span>
+            <span class="chip">Pharmacogenomics</span>
+            <span class="chip">Data Analytics</span>
+            <span class="chip">AI in Health</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="card">
+        <h3>Research Internship — <span class="muted">Indian Institute of Science (IISc)</span></h3>
+        <div class="muted">May 1, 2025 – July 31, 2025</div>
+        <p class="muted">Project: <strong>Predicting Miscarriage Risk using Thyroid-Linked Gene Expression Data</strong> — Built classification models (Random Forest, XGBoost) with ROC‑AUC and PR evaluation; applied SHAP for interpretability; conducted network analysis via STRING and Cytoscape to identify thyroid-related hub genes.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Research & Projects</h2>
+      <div class="grid" id="projectGrid">
+        <article class="card col-6" data-tags="repro ml bioinfo">
+          <h3>Predicting Miscarriage Risk using Thyroid‑Linked Gene Expression</h3>
+          <ul class="muted">
+            <li>Utilized GEO datasets (GSE165004, GSE26787) for classifying miscarriage vs control.</li>
+            <li>Applied <span class="kbd">Random Forest</span> and <span class="kbd">XGBoost</span> with ROC‑AUC, Precision–Recall, and SHAP interpretability.</li>
+            <li>Network analysis using <span class="kbd">STRING</span> and <span class="kbd">Cytoscape</span> to identify thyroid‑linked hub genes.</li>
+          </ul>
+          <div class="chips"><span class="chip">GEO</span><span class="chip">SHAP</span><span class="chip">STRING</span><span class="chip">Cytoscape</span></div>
+        </article>
+        <article class="card col-6" data-tags="drug ml">
+          <h3>Smart Drug Authentication System (MSME Hackathon)</h3>
+          <p class="muted">AI + QR-based concept to help customers detect counterfeit drugs; designed workflow and data schema for validation.</p>
+          <div class="chips"><span class="chip">Blockchain</span><span class="chip">Supply Chain</span></div>
+        </article>
+        <article class="card col-6" data-tags="drug ml bioinfo">
+          <h3>Drug Response Prediction using Gene Expression (GDSC)</h3>
+          <ul class="muted">
+            <li>Built predictive models linking cancer gene expression to drug sensitivity.</li>
+            <li>Python ML pipeline with <span class="kbd">scikit-learn</span>, <span class="kbd">pandas</span>, <span class="kbd">matplotlib</span>.</li>
+            <li>Showcased applications in personalized oncology.</li>
+          </ul>
+          <div class="chips"><span class="chip">GDSC</span><span class="chip">Oncology</span><span class="chip">sklearn</span></div>
+        </article>
+        <article class="card col-6" data-tags="product">
+          <h3>AyurMed Face Wash — Herbal Product (2024)</h3>
+          <p class="muted">Developed a natural skincare product as part of a student innovation initiative.</p>
+          <div class="chips"><span class="chip">Formulation</span><span class="chip">Herbal</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="grid">
+        <div class="col-4 card">
+          <h3>Programming & Tools</h3>
+          <p class="muted">Python (<span class="kbd">pandas</span>, <span class="kbd">sklearn</span>, <span class="kbd">seaborn</span>), R, Excel, Cytoscape, STRING, KEGG, Reactome</p>
+        </div>
+        <div class="col-4 card">
+          <h3>Machine Learning</h3>
+          <p class="muted">Classification (RF, XGBoost, Logistic Regression), Model Evaluation, <span class="kbd">SHAP</span> interpretation</p>
+        </div>
+        <div class="col-4 card">
+          <h3>Bioinformatics</h3>
+          <p class="muted">Gene Expression Analysis, Pathway Mapping, Protein–Protein Interaction Networks</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Other Tools</h3>
+        <p class="muted">Jupyter Notebook, Visual Studio Code, MS Office, Canva</p>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Achievements & Awards</h2>
+      <ul class="muted">
+        <li><strong>Research Internship</strong> — Indian Institute of Science (May 1, 2025 – July 31, 2025)</li>
+        <li><strong>Joint Secretary</strong> — Innosphere Club (2024)</li>
+        <li><strong>Second Prize</strong> — International Conference on Pharmaceutical Biotechnology, Kanyakumari (2024)</li>
+        <li><strong>Selected Participant</strong> — FDP: Nuances of Research Proposal Writing (2025)</li>
+        <li>Participant — Smart India Hackathon (2024 & 2025)</li>
+        <li>TQI Volunteer (2024)</li>
+        <li>Participated — Anna University National Conference, Tiruchirapalli (2024)</li>
+        <li>Presented — International Conference, Anna University, Coimbatore (2025)</li>
+        <li>Participated — MSME Hackathon (2024 & 2025)</li>
+        <li>MSME Project: Smart Drug Authentication System</li>
+      </ul>
+    </section>
+
+    <section id="certs">
+      <h2>Workshops & Certifications</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <ul class="muted">
+            <li>Introduction to Machine Learning in Biology — Coursera (2024)</li>
+            <li>Bioinformatics — NPTEL (2024)</li>
+            <li>Cell Biology — NPTEL (2024)</li>
+            <li>Python for Data Science — IIT Bombay Spoken Tutorial (2023)</li>
+            <li>Visited IIT Madras Startup Company (2025)</li>
+          </ul>
+        </div>
+        <div class="col-6 card">
+          <h3>Languages</h3>
+          <p class="muted">English (Fluent), Tamil (Native)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2>Research Interests</h2>
+      <div class="chips">
+        <span class="chip">AI in Reproductive Health</span>
+        <span class="chip">Computational Biology & Systems Medicine</span>
+        <span class="chip">Drug Discovery & Pharmacogenomics</span>
+        <span class="chip">Bioinformatics for Precision Medicine</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="grid">
+        <div class="col-6 card">
+          <p>Email: <a href="mailto:psobika15@gmail.com">psobika15@gmail.com</a><br>
+             Phone: <a href="tel:+919345608095">9345608095</a><br>
+             LinkedIn: <a href="https://www.linkedin.com/in/sobika-periyasamy-7a57122a4" target="_blank" rel="noopener">sobika-periyasamy</a></p>
+          <p class="muted">Open to research internships, collaborations, and mentorship.</p>
+        </div>
+        <form class="col-6 card" id="msgForm" onsubmit="event.preventDefault();sendMsg();">
+          <h3>Send a quick message</h3>
+          <label>Name<br><input required name="name" class="inp"></label>
+          <label>Email<br><input required type="email" name="email" class="inp"></label>
+          <label>Message<br><textarea required name="message" rows="4" class="inp"></textarea></label>
+          <button class="btn primary" type="submit">Copy to Clipboard</button>
+          <p id="msgStatus" class="muted" role="status" aria-live="polite" style="margin-top:8px"></p>
+        </form>
+      </div>
+      <p style="text-align:center;margin-top:26px"><a class="btn" href="#about">Back to top ↑</a></p>
+    </section>
+
+    <footer class="footer">
+      <div class="container" style="padding:0">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <span>© <span id="year"></span> • Sobika P</span>
+          <span class="muted">Built with vanilla HTML/CSS/JS • Single‑file • Print‑ready</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Theme toggle with localStorage
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme==='light'){body.classList.add('light');}
+    const btn = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    function syncIcon(){ icon.textContent = body.classList.contains('light') ? '🌞' : '🌙'; btn.setAttribute('aria-pressed', body.classList.contains('light')); }
+    syncIcon();
+    btn.addEventListener('click', ()=>{ body.classList.toggle('light'); localStorage.setItem('theme', body.classList.contains('light')?'light':'dark'); syncIcon(); });
+
+    // Save as PDF (opens print dialog)
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form -> copy to clipboard
+    async function sendMsg(){
+      const form = document.getElementById('msgForm');
+      const data = new FormData(form);
+      const text = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nMessage: ${data.get('message')}`;
+      try{ await navigator.clipboard.writeText(text); document.getElementById('msgStatus').textContent = 'Copied! Paste into your email client to send.'; }
+      catch{ document.getElementById('msgStatus').textContent = 'Copy failed. Please select and copy manually.'; }
+    }
+
+    // Reduce motion preference (subtle)
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('.btn, .card, .chip').forEach(el=>el.style.transition='none');
+    }
+  </script>
+</body>
+</html>
